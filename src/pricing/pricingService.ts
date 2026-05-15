@@ -6,12 +6,12 @@ import pRetry, { AbortError } from 'p-retry';
 export class PricingService {
   async fetchRandomNumber(): Promise<number> {
     const response = await axios.get(
-      'http://www.randomnumberapi.com/api/v1.0/random?min=1&max=100&count=1',
+      `https://csrng.net/csrng/csrng.php?min=1&max=100&_t=${Date.now()}`,
       {
         timeout: 1500,
       }
     );
-    return response.data[0];
+    return response.data[0].random;
   }
 
   async applyPricingThreshold(randomNumber: number): Promise<{ markup: number; taxRate: number }> {
